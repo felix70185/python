@@ -1,4 +1,5 @@
 import os
+import sys
 
 import pygame
 
@@ -16,6 +17,7 @@ class Game:
     ENTITIES = []
 
     def __init__(self):
+
         pygame.init()
         self.screen = pygame.display.set_mode((self.WIDTH, self.HEIGHT))
         pygame.display.set_caption("Ням Ням Корзинка")
