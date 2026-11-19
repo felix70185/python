@@ -4,6 +4,7 @@ import pygame
 
 from entities.basket import Basket
 from game_state import GameState
+from game_status import GameStatus
 from hud import HUD
 from product_manager import ProductManager
 from resource_manager import ResourceManager
@@ -23,6 +24,7 @@ class Game:
         self.font = pygame.font.Font(None, 28)
         self.hud = HUD(self.font)
         self.running = True
+        self.game_status = GameStatus.PLAYING
         self._resource_manager = ResourceManager()
 
         self.basket = Basket(self.WIDTH, self.HEIGHT)
@@ -39,8 +41,11 @@ class Game:
             delta_time = clock.tick(60)
 
             self.handle_events()
+            if self.state.lives == 0:
+                self.game_status = GameStatus.GAME_OVER
 
-            self.update(delta_time)
+            if self.game_status == GameStatus.PLAYING:
+                self.update(delta_time)
 
             self.draw()
 
