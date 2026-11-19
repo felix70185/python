@@ -24,6 +24,7 @@ class Game:
         self.font = pygame.font.Font(None, 28)
         self.hud = HUD(self.font)
         self.running = True
+        # self.game_status = GameStatus.MENU
         self.game_status = GameStatus.PLAYING
         self._resource_manager = ResourceManager()
 
@@ -70,7 +71,7 @@ class Game:
     def draw(self):
         self.screen.blit(self.background, (0, 0))
 
-        #self.screen.fill((30, 30, 30))
+        #self.screen.fill((30, 30, 30)) 
         self.basket.draw(self.screen)
         self.product_manager.draw(self.screen)
         self.hud.draw(self.screen, self.state)
