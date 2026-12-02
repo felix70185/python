@@ -74,8 +74,9 @@ class Game:
         self.screen.blit(self.background, (0, 0))
 
         #self.screen.fill((30, 30, 30)) 
-        self.basket.draw(self.screen)
-        self.product_manager.draw(self.screen)
+        if self.game_status != GameStatus.GAME_OVER:
+            self.basket.draw(self.screen)
+            self.product_manager.draw(self.screen)
         self.hud.draw(self.screen, self.state)
         pygame.display.flip()
 
