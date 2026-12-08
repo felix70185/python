@@ -1,4 +1,3 @@
-import product_type
 from product_factory import ProductFactory
 import random
 from product import Product
@@ -36,14 +35,17 @@ class ProductManager:
     }
 
     def __init__(self, resource_manager):
+        self.reset()
+        self.product_factory = ProductFactory(resource_manager)
+
+    def reset(self):
         self.products = []
         self._spawn_timer = 0
-        self.product_factory = ProductFactory(resource_manager)
 
     def update(self, delta_time, state):
         self._spawn_timer += delta_time
 
-        level_config = self.get_level_config(state.level)
+        level_config = self.resolve_level_config(state.level)
 
         if self._spawn_timer >= level_config["spawn_interval"]:
             self.spawn(state)
@@ -58,7 +60,7 @@ class ProductManager:
                 product.draw(screen)
 
     def spawn(self, state):
-        level_config = self.get_level_config(state.level)
+        level_config = self.resolve_level_config(state.level)
         speed = level_config["speed"]
 
         # Разделил на 4 секции
@@ -84,14 +86,11 @@ class ProductManager:
                 product.destroy()
 
     def cleanup(self):
-        alive_product = []
-        for product in self.products:
-            if product.is_alive:
-                alive_product.append(product)
+        self.products = [
+            product for product in self.products
+            if product.is_alive
+        ]
 
-        self.products = alive_product
-
-    def get_level_config(self, level):
+    def resolve_level_config(self, level):
         max_lvl = max(self.LEVEL_CONFIG.keys())
-        lvl = max_lvl if level > max_lvl else level
-        return self.LEVEL_CONFIG[lvl]
+        return self.LEVEL_CONFIG[ min(level, max_lvl) ]

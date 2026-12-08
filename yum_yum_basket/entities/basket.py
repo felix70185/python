@@ -7,14 +7,15 @@ class Basket(Entity):
     HEIGHT = 25
     SPEED = 600
 
-    def __init__(self, screen_width, screen_height):
-        x = (screen_width - Basket.WIDTH) // 2
-        y = screen_height - 60
+    def __init__(self, screen_width, screen_height, res_manager):
         self.screen_width = screen_width
         self.screen_height = screen_height
-        self._res = ResourceManager()
 
-        super().__init__(x, y, self.WIDTH, self.HEIGHT)
+        super().__init__(0, 0, self.WIDTH, self.HEIGHT)
+        self._image = res_manager.load_image("basket.png")
+
+        self.reset()
+
 
     def update(self, delta_time):
         keys = pygame.key.get_pressed()
@@ -32,5 +33,9 @@ class Basket(Entity):
             self.rect.right = self.screen_width
 
     def draw(self, screen):
-        img = self._res.load_image("basket.png")
-        screen.blit(img, self._rect)
+        screen.blit(self._image, self._rect)
+
+    def reset(self):
+        self.rect.x = (self.screen_width - self.WIDTH) // 2
+        self.rect.y = self.screen_height - 60
+

@@ -10,7 +10,7 @@
 		- Яблоко исчезает -> ProductManager.remove(apple)
 		- ProductManager.spawn()
 	Если улетело за экран:
-		- GameState.lose_lives()
+		- GameState.lose_life()
 		- ProductManager.remove(apple)
 		- ProductManager.create_product()
 		

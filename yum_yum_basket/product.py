@@ -42,7 +42,7 @@ class Product:
         state.add_score(self.POINTS)
 
     def on_miss(self, state):
-        state.lose_lives()
+        state.lose_life()
 
     def destroy(self):
         self._is_alive = False

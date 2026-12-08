@@ -30,7 +30,7 @@ class Game:
         self.game_status = GameStatus.PLAYING
         self._resource_manager = ResourceManager()
 
-        self.basket = Basket(self.WIDTH, self.HEIGHT)
+        self.basket = Basket(self.WIDTH, self.HEIGHT, self._resource_manager)
         self.ENTITIES.append(self.basket)
         self.product_manager = ProductManager(self._resource_manager)
         self.next_level_score = 3
@@ -84,3 +84,10 @@ class Game:
         if self.state.score >= self.next_level_score:
             self.next_level_score = self.state.level*5
             self.state.level_up()
+
+    def game_start(self):
+        self.basket.reset()
+        self.product_manager.reset()
+        self.state.reset()
+        self.next_level_score = 3
+        self.game_status = GameStatus.PLAYING
